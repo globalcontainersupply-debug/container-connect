@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.15"
   }
   public: {
     Tables: {
@@ -32,6 +32,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           category?: string | null
@@ -83,6 +84,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -136,6 +138,7 @@ export type Database = {
           typical_applications: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           capacity?: string | null
           created_at?: string
@@ -200,6 +203,7 @@ export type Database = {
           typical_uses: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           available_sizes?: string[]
           characteristics?: string[]
@@ -247,6 +251,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           category?: string | null
@@ -272,7 +277,7 @@ export type Database = {
       home_content: {
         Row: {
           about_image_url: string | null
-          benefits: Json
+          benefits: NonNullable<Json>
           cta_section_image_url: string | null
           hero_heading: string
           hero_image_url: string | null
@@ -287,9 +292,10 @@ export type Database = {
           video_body: string | null
           video_heading: string | null
         }
+        ComputedFields: never
         Insert: {
           about_image_url?: string | null
-          benefits?: Json
+          benefits?: NonNullable<Json>
           cta_section_image_url?: string | null
           hero_heading?: string
           hero_image_url?: string | null
@@ -306,7 +312,7 @@ export type Database = {
         }
         Update: {
           about_image_url?: string | null
-          benefits?: Json
+          benefits?: NonNullable<Json>
           cta_section_image_url?: string | null
           hero_heading?: string
           hero_image_url?: string | null
@@ -333,6 +339,7 @@ export type Database = {
           media_type: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           alt_text?: string | null
           created_at?: string
@@ -363,6 +370,7 @@ export type Database = {
           sort_order: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           alt_text?: string | null
           created_at?: string
@@ -399,6 +407,7 @@ export type Database = {
           sort_order: number
           value: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           label: string
@@ -458,6 +467,7 @@ export type Database = {
           updated_at: string
           year_manufactured: number | null
         }
+        ComputedFields: never
         Insert: {
           applications?: string[]
           availability?: string
@@ -567,6 +577,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           body: string
@@ -613,6 +624,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -654,10 +666,11 @@ export type Database = {
           line_number: string | null
           logo_url: string | null
           phone: string | null
-          social_links: Json
+          social_links: NonNullable<Json>
           updated_at: string
           whatsapp_secondary: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           business_hours?: string | null
@@ -674,7 +687,7 @@ export type Database = {
           line_number?: string | null
           logo_url?: string | null
           phone?: string | null
-          social_links?: Json
+          social_links?: NonNullable<Json>
           updated_at?: string
           whatsapp_secondary?: string | null
         }
@@ -694,7 +707,7 @@ export type Database = {
           line_number?: string | null
           logo_url?: string | null
           phone?: string | null
-          social_links?: Json
+          social_links?: NonNullable<Json>
           updated_at?: string
           whatsapp_secondary?: string | null
         }
@@ -714,6 +727,7 @@ export type Database = {
           updated_at: string
           video_url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
