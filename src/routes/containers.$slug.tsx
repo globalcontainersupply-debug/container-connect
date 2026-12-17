@@ -24,7 +24,8 @@ export const Route = createFileRoute("/containers/$slug")({
       };
     }
     const p = loaderData.product;
-    const image = loaderData.images[0]?.url;
+    const image = p.og_image_url ?? loaderData.images[0]?.url;
+    const absoluteImage = image ? new URL(image, SITE_URL).toString() : undefined;
     const base = pageMeta({
       title: p.seo_title ?? p.name,
       description:
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/containers/$slug")({
         p.short_description ??
         `${p.name} available from ${SITE.name} with worldwide delivery.`,
       path: `/containers/${params.slug}`,
-      image: image ? `${SITE_URL}${image}` : undefined,
+      image: absoluteImage,
       type: "product",
     });
     return {
@@ -44,7 +45,7 @@ export const Route = createFileRoute("/containers/$slug")({
           name: p.name,
           description: p.short_description ?? p.description ?? p.name,
           sku: p.sku ?? undefined,
-          image: image ? [`${SITE_URL}${image}`] : undefined,
+          image: absoluteImage ? [absoluteImage] : undefined,
           brand: { "@type": "Brand", name: SITE.name },
           offers: {
             "@type": "Offer",
